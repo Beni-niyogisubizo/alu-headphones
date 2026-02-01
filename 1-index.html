@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Headphones</title>
+
+  <!-- Icon font (from holberton_school-icon.zip) -->
+  <link rel="stylesheet" href="holberton_school-icon/style.css" />
+
+  <!-- Your styles -->
+  <link rel="stylesheet" href="1-styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#">
+        <img class="brand__logo" src="images/logo_headphones.png" alt="Headphones" />
+      </a>
+
+      <!-- Mobile hamburger (no JS) -->
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" />
+      <label class="nav-toggle__btn" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#what-we-do">what we do</a></li>
+          <li><a class="nav__link" href="#our-results">our results</a></li>
+          <li><a class="nav__link" href="#contact">contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title">Lorem ipsum dolor set amet lorem ipsum</h1>
+        <p class="hero__subtitle">Lorem ipsum dolor set amet lorem ipsum dolor set</p>
+
+        <a class="btn btn--primary" href="#contact">CALL TO ACTION</a>
+
+        <p class="hero__text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+          labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+          laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section id="what-we-do" class="section section--light">
+      <div class="container">
+        <h2 class="section__title">What we do…</h2>
+        <p class="section__lead">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+          labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+          laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+
+        <div class="features">
+          <article class="feature">
+            <span class="feature__icon holberton_school-icon-ic_sound" aria-hidden="true"></span>
+            <h3 class="feature__title">Lorem ipsum</h3>
+            <p class="feature__text">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon holberton_school-icon-ic_video" aria-hidden="true"></span>
+            <h3 class="feature__title">Lorem ipsum</h3>
+            <p class="feature__text">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon holberton_school-icon-ic_music" aria-hidden="true"></span>
+            <h3 class="feature__title">Lorem ipsum</h3>
+            <p class="feature__text">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon holberton_school-icon-ic_hearing" aria-hidden="true"></span>
+            <h3 class="feature__title">Lorem ipsum</h3>
+            <p class="feature__text">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placeholders for next tasks (so nav links won't “break”) -->
+    <section id="our-results" class="section section--dark" aria-hidden="true"></section>
+    <section id="contact" class="section section--dark" aria-hidden="true"></section>
+  </main>
+</body>
+</html>

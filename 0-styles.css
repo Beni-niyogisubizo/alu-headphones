@@ -1,0 +1,244 @@
+/* =========================
+   0-styles.css — Header/Hero
+   Foundations: reset + vars
+   ========================= */
+
+/* ---- Reset (simple + safe) ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Variables ---- */
+:root {
+  --color-primary: #FF6565;
+  --color-text: #FFFFFF;
+  --color-bg: #071629; /* good default for dark hero */
+  --color-btn: #FF6565;
+
+  --max-width: 1000px;
+
+  --font-main: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+
+  --radius: 999px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+  --header-h: 64px;
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Interactions (required) ---- */
+a:hover,
+a:active {
+  color: var(--color-primary);
+}
+
+.btn:hover,
+.btn:active {
+  opacity: 0.9;
+}
+
+/* =========================
+   Header
+   ========================= */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 10;
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo img {
+  height: 32px;
+  width: auto;
+}
+
+/* Desktop nav */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 32px;
+}
+
+.nav a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile menu controls (hidden on desktop) */
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  width: 28px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.menu-icon span {
+  display: block;
+  height: 2px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  margin: 5px 0;
+}
+
+/* =========================
+   Hero
+   ========================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+
+  /* Update filename if your assets use a different hero image name */
+  background:
+    linear-gradient(rgba(7, 22, 41, 0.35), rgba(7, 22, 41, 0.75)),
+    url("images/headphones_hero_1.jpg") center/cover no-repeat;
+}
+
+.hero-inner {
+  padding-top: calc(var(--header-h) + 56px);
+  padding-bottom: 72px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 32px;
+  border-radius: var(--radius);
+  background: var(--color-btn);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow);
+}
+
+.hero-text {
+  margin: 28px auto 0;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 300;
+  opacity: 0.95;
+}
+
+/* =========================
+   Responsive (required)
+   Mobile at <= 480px
+   ========================= */
+@media (max-width: 480px) {
+  .site-header {
+    height: 56px;
+  }
+
+  :root {
+    --header-h: 56px;
+  }
+
+  /* show burger */
+  .menu-icon {
+    display: block;
+  }
+
+  /* hide desktop nav by default */
+  .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    padding: 18px 20px;
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: rgba(7, 22, 41, 0.9);
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  /* when checked, show nav */
+  .menu-toggle:checked ~ .nav {
+    display: block;
+  }
+
+  /* tighter hero */
+  .hero {
+    background:
+      linear-gradient(rgba(7, 22, 41, 0.35), rgba(7, 22, 41, 0.80)),
+      url("images/headphones_hero_1.jpg") center/cover no-repeat;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+
+  .hero-text {
+    font-size: 14px;
+  }
+}
